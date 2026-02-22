@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Create Account | Cozybeam</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Inter', sans-serif;
+            background: #f2f2f2;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .signup-wrapper {
+            background: #ffffff;
+            width: 450px;
+            padding: 60px 50px;
+            border-radius: 12px;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.08);
+        }
+
+        .brand {
+            font-family: 'Playfair Display', serif;
+            font-size: 30px;
+            margin-bottom: 10px;
+            color: #111;
+        }
+
+        .subtitle {
+            font-size: 14px;
+            color: #777;
+            margin-bottom: 35px;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px;
+            margin-bottom: 18px;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+            font-size: 14px;
+            transition: 0.2s ease;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #111;
+        }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 8px;
+            background: #111;
+            color: white;
+            font-weight: 500;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: 0.2s ease;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            background: #333;
+        }
+
+        .extra {
+            margin-top: 25px;
+            font-size: 13px;
+            color: #555;
+            text-align: center;
+        }
+
+        .extra a {
+            color: #111;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .extra a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="signup-wrapper">
+        <div class="brand">COZYBEAM</div>
+        <div class="subtitle">Create your account</div>
+<div id="successMessage" style="display:none; 
+    background:#111; 
+    color:white; 
+    padding:12px; 
+    border-radius:8px; 
+    font-size:14px; 
+    margin-bottom:20px;
+    text-align:center;">
+    Account created successfully.
+</div>
+        <form onsubmit="redirectHome(event)">
+            <input type="text" placeholder="Full Name" required>
+            <input type="email" placeholder="Email address" required>
+            <input type="password" placeholder="Password" required>
+            <input type="password" placeholder="Confirm Password" required>
+            <button type="submit">CREATE ACCOUNT</button>
+        </form>
+
+        <div class="extra">
+            Already have an account? <a href="login.html">Sign in</a>
+        </div>
+    </div>
+<script>
+    function redirectHome(event) {
+        event.preventDefault(); // stops form from reloading page
+        window.location.href = "home.html"; // redirects to home
+    }
+</script>
+<script>
+function redirectHome(event) {
+    event.preventDefault();
+
+    const message = document.getElementById("successMessage");
+    message.style.display = "block";
+
+    setTimeout(function() {
+        window.location.href = "home.html";
+    }, 1000); // 1 second delay
+}
+</script>
+</body>
+</html>
